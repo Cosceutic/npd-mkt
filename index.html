@@ -2,28 +2,27 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="npd-build" content="20261214-2318">
-<style id="npd-prefresh-css">html.npd-pre body{visibility:hidden}</style>
+<meta name="npd-build" content="20261214-2352">
+<style id="npd-prefresh-css">html.npd-pre body{visibility:hidden}html.npd-hdr header{display:none!important}@media (min-width:760px) and (hover:hover){html.npd-hdr body{padding-left:80px}}</style>
 <script id="npd-prefresh-2026-12-14">
-/* กันหน้าเว็บ “เวอร์ชันเก่า/หน้าไม่เสร็จวาบ” ตอนเปิด/รีเฟรช:
-   (1) เมนูบนแบบเดิมโผล่ก่อนแถบเมนูข้างจะถูกสร้างท้ายหน้า → ซ่อนหน้าไว้จนแถบเมนูข้างพร้อม (sidenav เรียก __npdSnReady)
-   (2) หน้ามาจากแคชเก่า → ถามเซิร์ฟเวอร์ว่ารุ่นล่าสุดคืออะไร ถ้าไม่ตรง → โหลดรุ่นใหม่เลยโดยไม่โชว์หน้าเก่า
-   ซ่อนนานสุด 2.5 วิ แล้วโชว์ตามปกติเสมอ (กันค้าง) · ?nav=top / หน้าทดสอบ / file: ไม่ซ่อน */
-(function(){ var d=document.documentElement, st={chk:false,sn:false,done:false};
-  function tryShow(){ if(st.done||!(st.chk&&st.sn)) return; st.done=true; d.classList.remove('npd-pre'); }
-  function force(){ st.chk=st.sn=true; tryShow(); }
-  window.__npdSnReady=function(){ st.sn=true; tryShow(); };
+/* กันหน้าเว็บ “เวอร์ชันเก่า/เมนูเดิม” วาบตอนเปิด/รีเฟรช — โชว์หน้าขาวให้สั้นที่สุด:
+   (1) เมนูบนแบบเดิมโผล่ก่อนแถบเมนูข้างจะสร้างเสร็จ → ซ่อนเฉพาะ “หัวเว็บ” (ไม่ซ่อนทั้งหน้า) จนแถบเมนูข้างพร้อม (sidenav เรียก __npdSnReady) · สูงสุด 2.5 วิ
+   (2) ถามเซิร์ฟเวอร์ว่ารุ่นล่าสุดคืออะไร (ซ่อนทั้งหน้าไม่เกิน 0.6 วิ) ถ้าไม่ตรงกับรุ่นนี้ → โหลดรุ่นใหม่เลยโดยไม่โชว์หน้าเก่า
+   ?nav=top / หน้าทดสอบ / file: ไม่ซ่อน */
+(function(){ var d=document.documentElement, C={pre:true,hdr:true,done:false};
+  function rm(k){ C[k]=false; d.classList.remove(k==='pre'?'npd-pre':'npd-hdr'); }
+  window.__npdSnReady=function(){ rm('hdr'); };
   try{ if(location.protocol==='file:'||window.__TEST) return;
     var topNav=/[?&]nav=top/.test(location.search); try{ if(localStorage.getItem('nv_side')==='0') topNav=true; }catch(e){}
-    d.classList.add('npd-pre'); setTimeout(force,2500);
-    if(topNav) st.sn=true;
+    if(!topNav) d.classList.add('npd-hdr'); setTimeout(function(){ rm('hdr'); },2500);
     var cur=(document.querySelector('meta[name="npd-build"]')||{}).content||'';
-    if(!cur||/[?&](_pf|_v)=/.test(location.search)){ st.chk=true; tryShow(); return; }
+    if(!cur||/[?&](_pf|_v)=/.test(location.search)) return;
+    d.classList.add('npd-pre'); setTimeout(function(){ rm('pre'); },600);
     var u=new URL(location.href); u.hash=''; u.searchParams.set('_pc',String(Date.now()));
     fetch(u.toString(),{cache:'no-store'}).then(function(r){ return r.body&&r.body.getReader?r.body.getReader().read().then(function(x){ try{ r.body.cancel(); }catch(e){} return new TextDecoder().decode(x.value||new Uint8Array()); }):r.text(); }).then(function(t){
-      var m=/<meta name="npd-build" content="([^"]+)"/.exec(t||''); if(m&&m[1]!==cur&&!st.done){ st.done=true; var n=new URL(location.href); n.searchParams.set('_pf',String(Date.now())); location.replace(n.toString()); } else { st.chk=true; tryShow(); }
-    }).catch(function(){ st.chk=true; tryShow(); });
-  }catch(e){ d.classList.remove('npd-pre'); }
+      var m=/<meta name="npd-build" content="([^"]+)"/.exec(t||''); if(m&&m[1]!==cur&&C.pre){ var n=new URL(location.href); n.searchParams.set('_pf',String(Date.now())); location.replace(n.toString()); } else rm('pre');
+    }).catch(function(){ rm('pre'); });
+  }catch(e){ d.classList.remove('npd-pre'); d.classList.remove('npd-hdr'); }
 })();
 </script>
 <script id="npd-gate-2026-10-18">
@@ -22863,7 +22862,7 @@ main:has(#view-graphic.active), main:has(#view-ecom.active), main:has(#view-cont
   document.addEventListener('dragend',hide,true);
 })();
 </script>
-<script type="application/json" id="whatsnew-data">{"id":"20261214-2318","date":"2026-12-16","title":"แก้หน้าเก่า/เมนูเดิมวาบตอนเปิดเว็บ","items":[{"ic":"⚡","t":"รีเฟรชแล้วไม่เห็นเมนูบนแบบเก่าวาบก่อนอีก","d":"ต้นเหตุคือเมนูบนแบบเดิมโผล่ก่อนแถบเมนูข้างจะสร้างเสร็จ ตอนนี้ซ่อนหน้าไว้จนแถบเมนูข้างพร้อม (ไม่เกิน 2.5 วิ) · เปิดเว็บทุกครั้งเช็กรุ่นล่าสุดก่อนโชว์ ถ้าเก่าจะโหลดรุ่นใหม่ให้เลย · ตอนกด “อัปเดตเลย” ขึ้นหน้า “กำลังอัปเดต…” คลุมไว้","g":"sys"}],"history":[{"id":"20261214-2314","date":"2026-12-16","title":"ลดอาการหน้าเก่าวาบ","items":[{"ic":"⚡","t":"รีเฟรช/อัปเดตแล้วไม่โชว์หน้าเวอร์ชันเก่า","d":"ทุกครั้งที่เปิดเว็บ ระบบเช็กรุ่นล่าสุดก่อนโชว์หน้า (ซ่อนแวบเดียว ไม่เกิน 1.2 วิ) ถ้าเก่าจะโหลดรุ่นใหม่ให้เลย · ตอนกด “อัปเดตเลย” จะขึ้นหน้าขาว “กำลังอัปเดต…” คลุมไว้ ไม่เห็นหน้าเก่าค้าง","g":"sys"}]},{"id":"20261214-2256","date":"2026-12-16","title":"เปลี่ยนชื่อวันสำคัญ 2 ช่อง","items":[{"ic":"✏️","t":"ปรับชื่อช่องวันในฟอร์มสินค้า","d":"“วางขาย (Launch)” → “เปิดตัว PR อย่างเป็นทางการ (Launch)” · “PR/Marketing” → “1st PR”","g":"product"}]},{"id":"20261214-2248","date":"2026-12-16","title":"ตั้งค่าแบบรันวันอ่านง่ายขึ้น · ไม่วาบหน้าเก่าตอนรีเฟรช","items":[{"ic":"✏️","t":"แบบรันวัน: แต่ละขั้นอ่านเป็นประโยคเดียว","d":"เช่น “ถ่ายภาพ เสร็จ ก่อนที่จะ เซ็ตระบบ 7 วันทำการ” · ปุ่ม ⚙️ ตั้งค่าแบบรันวัน ย้ายไปอยู่ข้างปุ่มโหมดแก้ไข (ด้านบนสุด)","g":"product"},{"ic":"⚡","t":"รีเฟรชแล้วไม่วาบหน้าเวอร์ชันเก่าอีก","d":"ถ้าเบราว์เซอร์เอาหน้าเก่าจากแคชมาโชว์ ระบบจะซ่อนไว้แวบเดียวแล้วเช็กรุ่นล่าสุด ถ้ามีรุ่นใหม่จะโหลดรุ่นใหม่ให้เลย","g":"sys"}]},{"id":"20261214-2237","date":"2026-12-16","title":"ตั้งค่าแบบรันวัน: เปลี่ยนคำให้อ่านง่าย","items":[{"ic":"✏️","t":"หน้าตั้งค่าแบบรันวัน อ่านเป็นประโยคชัดขึ้น","d":"เปลี่ยนจาก “นับจาก” เป็นรูปแบบ [วันที่คำนวณ] อยู่ ก่อน/หลัง [วันหลัก] กี่วัน · มีหัวคอลัมน์ และประโยคสรุปใต้ทุกแถว เช่น “ขึ้นแพลตฟอร์มเสร็จ อยู่ก่อน เปิดตะกร้า 7 วันทำการ” · ย้ายปุ่ม ⚙️ ตั้งค่าแบบ ขึ้นบรรทัดบนสุดของกล่องรันวัน","g":"product"}]},{"id":"20261214-2210","date":"2026-12-16","title":"Content Strategy: Pipeline เป็นบอร์ดแบบ Branding (คอลัมน์แก้ได้)","items":[{"ic":"🧱","t":"Pipeline บอร์ดใช้งานแบบเดียวกับบอร์ด Branding","d":"เพิ่มการ์ดใต้คอลัมน์ · ลากย้ายได้ · เปิดการ์ดใส่ผู้รับผิดชอบ กำหนดส่ง ความสำคัญ โน้ต เช็คลิสต์ คอมเมนต์ · วงกลมติ๊กเสร็จ · กรองตามความสำคัญ/คน/งานของฉัน · ผู้ดูแลเพิ่ม/เปลี่ยนชื่อ/เปลี่ยนสี/ย้าย/ลบคอลัมน์ได้เอง · คำขอใหม่กด “รับเข้าบอร์ด” เป็นการ์ด (ต้องรัน SQL ก่อน)","g":"content"}]},{"id":"20261214-2150","date":"2026-12-15","title":"แบบรันวันอัตโนมัติ: เปิดหน้าตั้งค่าแล้วเช็กฐานข้อมูลใหม่ทุกครั้ง","items":[{"ic":"🔄","t":"หน้าตั้งค่าแบบรันวัน ไม่ค้างข้อความ “ยังไม่ได้รัน SQL”","d":"หลังรัน SQL แล้ว เปิด ⚙️ ตั้งค่าแบบ อีกครั้งระบบจะเช็กฐานข้อมูลใหม่ ไม่ต้องรีเฟรชทั้งหน้า","g":"product"}]},{"id":"20261214-2122","date":"2026-12-15","title":"รันวันอัตโนมัติเลือกได้หลายแบบ และตั้งค่า/แก้ไขเองได้","items":[{"ic":"🧮","t":"ฟอร์มแก้ไขสินค้า: เลือก “แบบ” รันวันอัตโนมัติ + ปุ่ม ⚙️ ตั้งค่าแบบ","d":"มีแบบมาตรฐาน (เดิม) และแบบเร่งด่วน · เพิ่มแบบใหม่ ทำสำเนา แก้จำนวนวัน เลือกจุดตั้งต้น ก่อน/หลัง วันทำการหรือวันปฏิทินได้ · ติ๊ก “เติมเฉพาะช่องที่ยังว่าง” เพื่อไม่ทับวันที่กรอกไว้ · ใช้ร่วมกันทั้งทีม (ต้องรัน SQL)","g":"product"}]},{"id":"20261214-2037","date":"2026-12-15","title":"แก้คำอธิบายการ์ดสรุปให้ชัดขึ้น","items":[{"ic":"💬","t":"ข้อความอธิบายบนการ์ดสรุปไม่ซ้อนกัน + อ่านง่ายขึ้น","d":"เอาป้ายลอยที่ซ้อนทับออก · เขียนคำอธิบาย New (เข้าคลังไม่เกิน 120 วัน) และ Upcoming (ยังไม่ถึงวันวางขาย) ใหม่ · เพิ่มบรรทัดบอกว่ากดการ์ดเพื่อดูรายการสินค้าได้","g":"product"}]},{"id":"20261214-2004","date":"2026-12-15","title":"กดตัวเลขสรุปสินค้าเพื่อดูรายการได้","items":[{"ic":"👆","t":"ตัวเลขสรุปในหน้าปฏิทินกดดูรายการสินค้าได้","d":"กดการ์ด Products / New / Upcoming · การ์ดแต่ละแบรนด์ · หมวด (Makeup/Skincare/Uncategorized) · Launches by Quarter Q1–Q4 แล้วเห็นรายการสินค้าในกลุ่มนั้น กดสินค้าต่อเพื่อดูไทม์ไลน์ (หรือแก้ไขถ้ามีสิทธิ์)","g":"product"}]},{"id":"20261214-1947","date":"2026-12-15","title":"ไทม์ไลน์สินค้าดูแบบไตรมาสได้ + ถอดปุ่มบ้าน","items":[{"ic":"🗓️","t":"ไทม์ไลน์สินค้า (เข้าคลัง/เปิดตะกร้า/PR) เลือกดูทั้งปี หรือรายไตรมาส Q1–Q4","d":"กดปุ่ม ทั้งปี / Q1–Q4 เหนือกราฟ · ดูไตรมาสแล้วสเกลกว้างขึ้น โลโก้ไม่แน่น · ลดเส้นประ/แถบเดือนให้เบาลง ไม่ตาลาย","g":"product"},{"ic":"🧹","t":"ถอดปุ่มรูปบ้านในแถบเมนูซ้าย","d":"ปุ่มตั้งหน้านี้เป็นหน้าแรกไม่ค่อยได้ใช้ เอาออกแล้ว (เมนูแรกที่เปิดตามทีมยังเหมือนเดิม)","g":"office"}]},{"id":"20261214-1750","date":"2026-12-15","title":"กดแก้ไขสินค้าได้จากหน้าไทม์ไลน์สินค้า","items":[{"ic":"✏️","t":"ปุ่ม “แก้ไข” ในหน้าต่างไทม์ไลน์สินค้า","d":"คนที่มีสิทธิ์แก้ Product Info กดสินค้าจากปฏิทิน/ไทม์ไลน์แล้วกด “แก้ไข” ได้เลย ไม่ต้องไปหาที่หน้า Product Info (คนไม่มีสิทธิ์ไม่เห็นปุ่ม)","g":"product"}]},{"id":"20261214-1739","date":"2026-12-15","title":"KOL Roadmap: แก้ตัวอักษรซ้อนกัน","items":[{"ic":"🛠️","t":"Roadmap KOL: ชื่องานยาวไม่ซ้อนกันแล้ว","d":"ชื่อสินค้า/งานที่ยาวจะตัดเป็น … บรรทัดเดียว เอาเมาส์ชี้ดูชื่อเต็มได้","g":"kol"}]},{"id":"20261214-1100","date":"2026-12-14","title":"เมนูใหม่ Content Strategy (ใต้ Marketing) — แผนคอนเทนต์รายเดือน/ไตรมาสของออม","items":[{"ic":"🧭","t":"Content Strategy: วางแผนคอนเทนต์รายเดือน รายไตรมาส","d":"เมนูใหม่ในกลุ่ม Marketing สำหรับออม · ภาพรวมเดือน (สินค้า/แคมเปญที่โฟกัส × W1–W5) · แผนละเอียด (Phase × Content role × Tier × ประเภท × จำนวนต่อสัปดาห์) · รายไตรมาส · ระบบรวมตัวเลขให้เอง และเตือนเมื่อแผนเดือนนั้นเกิน 90 ชิ้น","g":"content"},{"ic":"📥","t":"MKT และ Branding แจ้งสินค้า/แคมเปญที่อยากให้โฟกัสได้","d":"กด “แจ้งสินค้า/แคมเปญที่อยากให้โฟกัส” ในหน้า คำขอโฟกัส · ออมนำเข้าเป็นแผนของเดือนได้ในคลิกเดียว · ปุ่ม “ส่งเข้า Content Planning” สร้างการ์ดใน Task Pipeline ให้ (1 ชิ้น = 1 การ์ด) · สิทธิ์เพิ่มได้ที่หน้า 🔐 สิทธิ์การใช้งาน (ต้องรัน SQL ก่อนใช้งาน)","g":"content"}]},{"id":"20261213-1654","date":"2026-12-13","title":"หน้า CIL Team (ออฟฟิศ) กว้างเต็มจอเหมือนเมนูอื่น","items":[{"ic":"🖥️","t":"ห้องออฟฟิศกว้างเต็มจอ","d":"เดิมหน้า CIL Team มีขอบเว้นซ้ายขวา ห้องทำงานจำลองเล็กกว่าเมนูอื่น · ตอนนี้ขยายเต็มความกว้างจอเหมือน Product Info / Calendar / Sales Team · ป้ายชื่อและสถานะขยายตามขนาดห้อง (จอเล็กหรือมือถือเหมือนเดิม)","g":"office"}]},{"id":"20261210-1810","date":"2026-12-10","title":"แก้: งานของแพรว ไม่ไปโผล่ที่ห้อง/การ์ดของแพรอีกแล้ว","items":[{"ic":"🛠️","t":"ห้องออฟฟิศ: งานค้างของแต่ละคนนับเฉพาะชื่อตัวเอง","d":"เดิมระบบหางานของแต่ละคนด้วยการหา “ข้อความชื่อ” ในช่องผู้รับผิดชอบ ทำให้ชื่อสั้นอย่าง “แพร” ไปดึงงานของ “แพรว” มาด้วย · ตอนนี้เทียบชื่อทั้งคำ — งานค้างของแพร (To-Do · การ์ด Content · งาน NPD) จะเป็นของแพรจริงๆ เท่านั้น และงานของแพรวไม่ได้หายไปไหน","g":"office"}]}]}</script>
+<script type="application/json" id="whatsnew-data">{"id":"20261214-2352","date":"2026-12-16","title":"เมนูข้างแบบใหม่ (ทดลอง)","items":[{"ic":"🎨","t":"เมนูข้างหน้าตาใหม่: การ์ดลอยแคบ ชี้เมาส์ขยาย","d":"เมนูแคบ 52px ไอคอนวงกลมสีตามหมวด ชี้เมาส์แล้วขยายลอยทับเห็นชื่อ · ปุ่มปักหมุดให้กางค้างได้ · ฟอนต์ DM Sans + Sarabun · พื้นหลังไล่ฟ้า–ชมพู · ถ้าไม่ชอบ เติม ?skin=old ท้ายลิงก์เพื่อกลับแบบเดิม","g":"sys"}],"history":[{"id":"20261214-2318","date":"2026-12-16","title":"แก้หน้าเก่า/เมนูเดิมวาบตอนเปิดเว็บ","items":[{"ic":"⚡","t":"รีเฟรชแล้วไม่เห็นเมนูบนแบบเก่าวาบก่อนอีก","d":"ต้นเหตุคือเมนูบนแบบเดิมโผล่ก่อนแถบเมนูข้างจะสร้างเสร็จ ตอนนี้ซ่อนหน้าไว้จนแถบเมนูข้างพร้อม (ไม่เกิน 2.5 วิ) · เปิดเว็บทุกครั้งเช็กรุ่นล่าสุดก่อนโชว์ ถ้าเก่าจะโหลดรุ่นใหม่ให้เลย · ตอนกด “อัปเดตเลย” ขึ้นหน้า “กำลังอัปเดต…” คลุมไว้","g":"sys"}]},{"id":"20261214-2314","date":"2026-12-16","title":"ลดอาการหน้าเก่าวาบ","items":[{"ic":"⚡","t":"รีเฟรช/อัปเดตแล้วไม่โชว์หน้าเวอร์ชันเก่า","d":"ทุกครั้งที่เปิดเว็บ ระบบเช็กรุ่นล่าสุดก่อนโชว์หน้า (ซ่อนแวบเดียว ไม่เกิน 1.2 วิ) ถ้าเก่าจะโหลดรุ่นใหม่ให้เลย · ตอนกด “อัปเดตเลย” จะขึ้นหน้าขาว “กำลังอัปเดต…” คลุมไว้ ไม่เห็นหน้าเก่าค้าง","g":"sys"}]},{"id":"20261214-2256","date":"2026-12-16","title":"เปลี่ยนชื่อวันสำคัญ 2 ช่อง","items":[{"ic":"✏️","t":"ปรับชื่อช่องวันในฟอร์มสินค้า","d":"“วางขาย (Launch)” → “เปิดตัว PR อย่างเป็นทางการ (Launch)” · “PR/Marketing” → “1st PR”","g":"product"}]},{"id":"20261214-2248","date":"2026-12-16","title":"ตั้งค่าแบบรันวันอ่านง่ายขึ้น · ไม่วาบหน้าเก่าตอนรีเฟรช","items":[{"ic":"✏️","t":"แบบรันวัน: แต่ละขั้นอ่านเป็นประโยคเดียว","d":"เช่น “ถ่ายภาพ เสร็จ ก่อนที่จะ เซ็ตระบบ 7 วันทำการ” · ปุ่ม ⚙️ ตั้งค่าแบบรันวัน ย้ายไปอยู่ข้างปุ่มโหมดแก้ไข (ด้านบนสุด)","g":"product"},{"ic":"⚡","t":"รีเฟรชแล้วไม่วาบหน้าเวอร์ชันเก่าอีก","d":"ถ้าเบราว์เซอร์เอาหน้าเก่าจากแคชมาโชว์ ระบบจะซ่อนไว้แวบเดียวแล้วเช็กรุ่นล่าสุด ถ้ามีรุ่นใหม่จะโหลดรุ่นใหม่ให้เลย","g":"sys"}]},{"id":"20261214-2237","date":"2026-12-16","title":"ตั้งค่าแบบรันวัน: เปลี่ยนคำให้อ่านง่าย","items":[{"ic":"✏️","t":"หน้าตั้งค่าแบบรันวัน อ่านเป็นประโยคชัดขึ้น","d":"เปลี่ยนจาก “นับจาก” เป็นรูปแบบ [วันที่คำนวณ] อยู่ ก่อน/หลัง [วันหลัก] กี่วัน · มีหัวคอลัมน์ และประโยคสรุปใต้ทุกแถว เช่น “ขึ้นแพลตฟอร์มเสร็จ อยู่ก่อน เปิดตะกร้า 7 วันทำการ” · ย้ายปุ่ม ⚙️ ตั้งค่าแบบ ขึ้นบรรทัดบนสุดของกล่องรันวัน","g":"product"}]},{"id":"20261214-2210","date":"2026-12-16","title":"Content Strategy: Pipeline เป็นบอร์ดแบบ Branding (คอลัมน์แก้ได้)","items":[{"ic":"🧱","t":"Pipeline บอร์ดใช้งานแบบเดียวกับบอร์ด Branding","d":"เพิ่มการ์ดใต้คอลัมน์ · ลากย้ายได้ · เปิดการ์ดใส่ผู้รับผิดชอบ กำหนดส่ง ความสำคัญ โน้ต เช็คลิสต์ คอมเมนต์ · วงกลมติ๊กเสร็จ · กรองตามความสำคัญ/คน/งานของฉัน · ผู้ดูแลเพิ่ม/เปลี่ยนชื่อ/เปลี่ยนสี/ย้าย/ลบคอลัมน์ได้เอง · คำขอใหม่กด “รับเข้าบอร์ด” เป็นการ์ด (ต้องรัน SQL ก่อน)","g":"content"}]},{"id":"20261214-2150","date":"2026-12-15","title":"แบบรันวันอัตโนมัติ: เปิดหน้าตั้งค่าแล้วเช็กฐานข้อมูลใหม่ทุกครั้ง","items":[{"ic":"🔄","t":"หน้าตั้งค่าแบบรันวัน ไม่ค้างข้อความ “ยังไม่ได้รัน SQL”","d":"หลังรัน SQL แล้ว เปิด ⚙️ ตั้งค่าแบบ อีกครั้งระบบจะเช็กฐานข้อมูลใหม่ ไม่ต้องรีเฟรชทั้งหน้า","g":"product"}]},{"id":"20261214-2122","date":"2026-12-15","title":"รันวันอัตโนมัติเลือกได้หลายแบบ และตั้งค่า/แก้ไขเองได้","items":[{"ic":"🧮","t":"ฟอร์มแก้ไขสินค้า: เลือก “แบบ” รันวันอัตโนมัติ + ปุ่ม ⚙️ ตั้งค่าแบบ","d":"มีแบบมาตรฐาน (เดิม) และแบบเร่งด่วน · เพิ่มแบบใหม่ ทำสำเนา แก้จำนวนวัน เลือกจุดตั้งต้น ก่อน/หลัง วันทำการหรือวันปฏิทินได้ · ติ๊ก “เติมเฉพาะช่องที่ยังว่าง” เพื่อไม่ทับวันที่กรอกไว้ · ใช้ร่วมกันทั้งทีม (ต้องรัน SQL)","g":"product"}]},{"id":"20261214-2037","date":"2026-12-15","title":"แก้คำอธิบายการ์ดสรุปให้ชัดขึ้น","items":[{"ic":"💬","t":"ข้อความอธิบายบนการ์ดสรุปไม่ซ้อนกัน + อ่านง่ายขึ้น","d":"เอาป้ายลอยที่ซ้อนทับออก · เขียนคำอธิบาย New (เข้าคลังไม่เกิน 120 วัน) และ Upcoming (ยังไม่ถึงวันวางขาย) ใหม่ · เพิ่มบรรทัดบอกว่ากดการ์ดเพื่อดูรายการสินค้าได้","g":"product"}]},{"id":"20261214-2004","date":"2026-12-15","title":"กดตัวเลขสรุปสินค้าเพื่อดูรายการได้","items":[{"ic":"👆","t":"ตัวเลขสรุปในหน้าปฏิทินกดดูรายการสินค้าได้","d":"กดการ์ด Products / New / Upcoming · การ์ดแต่ละแบรนด์ · หมวด (Makeup/Skincare/Uncategorized) · Launches by Quarter Q1–Q4 แล้วเห็นรายการสินค้าในกลุ่มนั้น กดสินค้าต่อเพื่อดูไทม์ไลน์ (หรือแก้ไขถ้ามีสิทธิ์)","g":"product"}]},{"id":"20261214-1947","date":"2026-12-15","title":"ไทม์ไลน์สินค้าดูแบบไตรมาสได้ + ถอดปุ่มบ้าน","items":[{"ic":"🗓️","t":"ไทม์ไลน์สินค้า (เข้าคลัง/เปิดตะกร้า/PR) เลือกดูทั้งปี หรือรายไตรมาส Q1–Q4","d":"กดปุ่ม ทั้งปี / Q1–Q4 เหนือกราฟ · ดูไตรมาสแล้วสเกลกว้างขึ้น โลโก้ไม่แน่น · ลดเส้นประ/แถบเดือนให้เบาลง ไม่ตาลาย","g":"product"},{"ic":"🧹","t":"ถอดปุ่มรูปบ้านในแถบเมนูซ้าย","d":"ปุ่มตั้งหน้านี้เป็นหน้าแรกไม่ค่อยได้ใช้ เอาออกแล้ว (เมนูแรกที่เปิดตามทีมยังเหมือนเดิม)","g":"office"}]},{"id":"20261214-1750","date":"2026-12-15","title":"กดแก้ไขสินค้าได้จากหน้าไทม์ไลน์สินค้า","items":[{"ic":"✏️","t":"ปุ่ม “แก้ไข” ในหน้าต่างไทม์ไลน์สินค้า","d":"คนที่มีสิทธิ์แก้ Product Info กดสินค้าจากปฏิทิน/ไทม์ไลน์แล้วกด “แก้ไข” ได้เลย ไม่ต้องไปหาที่หน้า Product Info (คนไม่มีสิทธิ์ไม่เห็นปุ่ม)","g":"product"}]},{"id":"20261214-1739","date":"2026-12-15","title":"KOL Roadmap: แก้ตัวอักษรซ้อนกัน","items":[{"ic":"🛠️","t":"Roadmap KOL: ชื่องานยาวไม่ซ้อนกันแล้ว","d":"ชื่อสินค้า/งานที่ยาวจะตัดเป็น … บรรทัดเดียว เอาเมาส์ชี้ดูชื่อเต็มได้","g":"kol"}]},{"id":"20261214-1100","date":"2026-12-14","title":"เมนูใหม่ Content Strategy (ใต้ Marketing) — แผนคอนเทนต์รายเดือน/ไตรมาสของออม","items":[{"ic":"🧭","t":"Content Strategy: วางแผนคอนเทนต์รายเดือน รายไตรมาส","d":"เมนูใหม่ในกลุ่ม Marketing สำหรับออม · ภาพรวมเดือน (สินค้า/แคมเปญที่โฟกัส × W1–W5) · แผนละเอียด (Phase × Content role × Tier × ประเภท × จำนวนต่อสัปดาห์) · รายไตรมาส · ระบบรวมตัวเลขให้เอง และเตือนเมื่อแผนเดือนนั้นเกิน 90 ชิ้น","g":"content"},{"ic":"📥","t":"MKT และ Branding แจ้งสินค้า/แคมเปญที่อยากให้โฟกัสได้","d":"กด “แจ้งสินค้า/แคมเปญที่อยากให้โฟกัส” ในหน้า คำขอโฟกัส · ออมนำเข้าเป็นแผนของเดือนได้ในคลิกเดียว · ปุ่ม “ส่งเข้า Content Planning” สร้างการ์ดใน Task Pipeline ให้ (1 ชิ้น = 1 การ์ด) · สิทธิ์เพิ่มได้ที่หน้า 🔐 สิทธิ์การใช้งาน (ต้องรัน SQL ก่อนใช้งาน)","g":"content"}]},{"id":"20261213-1654","date":"2026-12-13","title":"หน้า CIL Team (ออฟฟิศ) กว้างเต็มจอเหมือนเมนูอื่น","items":[{"ic":"🖥️","t":"ห้องออฟฟิศกว้างเต็มจอ","d":"เดิมหน้า CIL Team มีขอบเว้นซ้ายขวา ห้องทำงานจำลองเล็กกว่าเมนูอื่น · ตอนนี้ขยายเต็มความกว้างจอเหมือน Product Info / Calendar / Sales Team · ป้ายชื่อและสถานะขยายตามขนาดห้อง (จอเล็กหรือมือถือเหมือนเดิม)","g":"office"}]}]}</script>
 <script id="update-notice-2026-10-08">
 /* ✨ แจ้งเตือนอัปเดตใหม่ + “มีอะไรใหม่” (2026-10-08)
    • เว็บนี้ฝังรหัสเวอร์ชันไว้ที่ <meta name="npd-build"> (บนสุดของไฟล์) และโน้ตการอัปเดตใน <script type="application/json" id="whatsnew-data">
@@ -29075,6 +29074,7 @@ var CSMAIL=(function(){
    +'html.sn-nolabel .sn-items .sn-b{width:var(--sn-b,44px);height:var(--sn-b,44px);min-height:0;flex-direction:row;gap:0;padding:0}'
    +'html.sn-nolabel .sn-items .sn-b .sn-l{display:none}'
    +'html.sn-nolabel .sn-items .sn-b[data-tip]:hover::after,html.sn-nolabel .sn-items .sn-b[data-tip]:focus-visible::after{display:block}'
+   +'.sn-gt{display:none}.sn-pinb{display:none}'
    +'.sn-pt{margin-top:auto;order:2}'
    /* 🏠 ตั้งหน้านี้เป็นหน้าแรกของฉัน (อยู่ล่างแถบ ถัดจากปุ่มซ่อน/แสดงเมนูย่อย) */
    +'.sn-home{margin-top:auto;order:2;--f:#FFF1C9;--i:#B7791F}.sn-pt:not([style*="none"])~.sn-home{margin-top:0}.sn-home.on svg{fill:currentColor;fill-opacity:.28}'
@@ -29148,6 +29148,68 @@ var CSMAIL=(function(){
    +'html.sn-touch .nt-panel,html.sn-touch #sb-auth-menu{left:12px!important;right:12px!important;width:auto!important;max-width:none!important}'
    +'@media (prefers-reduced-motion:reduce){html.cilside body,html.sn-touch header:has(#nav),html.sn-touch .sn-panel{transition:none}}';
 
+  /* ===== SKIN 2026-12-14: เมนูข้างแบบใหม่ (การ์ดลอยแคบ 52px · ชี้เมาส์ขยายลอยทับ · ปักหมุดได้ · ไอคอนวงกลมสีตามหมวด) =====
+     ปิดได้: เติม ?skin=old ท้ายลิงก์ (จำไว้ในเครื่อง) · ?skin=new = กลับมาแบบใหม่ */
+  var SKIN_FONT='"DM Sans","Sarabun",-apple-system,"Sukhumvit Set",system-ui,sans-serif';
+  function skinCss(){
+    var K='html.sn-skin:not(.sn-touch) ', HD=K+'header:has(#nav) ';
+    function ex(list){ var o=[]; list.forEach(function(s){ o.push(K+'header:has(#nav):hover '+s); o.push('html.sn-skin.sn-pin:not(.sn-touch) header:has(#nav) '+s); }); return o.join(','); }
+    return ''
+    +'html.sn-skin{--sn-rail:70px;--sn-panel:270px;--sn-b:36px;--ink:#2B2B2B;--ink-soft:#6E6E6E}html.sn-skin.sn-pin{--sn-rail:248px}'
+    +'html.sn-skin body{background:linear-gradient(135deg,#DDE8F5 0%,#F3E4EC 100%) fixed!important;color:#2B2B2B;font-family:'+SKIN_FONT+'}'
+    +'html.sn-skin button,html.sn-skin input,html.sn-skin select,html.sn-skin textarea,html.sn-skin h1,html.sn-skin h2,html.sn-skin h3,html.sn-skin h4{font-family:'+SKIN_FONT+'}'
+    +'html.sn-skin .sn-vt{color:#B83A6E!important;font-weight:500!important}'
+    +HD+'{width:var(--sn-rail)!important;background:transparent!important;z-index:48!important;pointer-events:none}'
+    +HD+'.header-top{position:absolute!important;left:10px!important;top:10px!important;bottom:10px!important;width:52px!important;height:auto!important;padding:10px 6px!important;border-radius:22px!important;background:rgba(255,255,255,.92)!important;overflow:hidden!important;transition:width .18s ease,box-shadow .18s ease!important;pointer-events:auto}'
+    +ex(['.header-top'])+'{width:230px!important;padding:10px 8px!important;align-items:stretch!important}'
+    +K+'header:has(#nav):hover .header-top{box-shadow:0 10px 30px rgba(68,48,37,.18)!important}'
+    +HD+'.sn-items{align-items:stretch!important}'
+    +HD+'.sn-items .sn-b{width:100%!important;height:36px!important;min-height:0!important;flex-direction:row!important;justify-content:flex-start!important;gap:10px!important;padding:3px 5px!important;border-radius:999px!important;background:transparent!important;color:var(--i)!important;flex:0 0 auto!important}'
+    +HD+'.sn-b svg{width:30px!important;height:30px!important;padding:6px!important;box-sizing:border-box!important;border-radius:50%!important;background:var(--f)!important;color:var(--i)!important;flex:0 0 30px!important}'
+    +HD+'.sn-b.on svg{background:var(--i)!important;color:#fff!important}'
+    +HD+'.sn-items .sn-b .sn-l{display:none!important}'
+    +ex(['.sn-items .sn-b .sn-l'])+'{display:block!important;width:auto!important;text-align:left!important;font:400 13.5px/1.2 '+SKIN_FONT+'!important;color:#2B2B2B!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}'
+    +ex(['.sn-items .sn-b.on','.sn-items .sn-b.on:hover'])+'{background:var(--f)!important}'
+    +ex(['.sn-items .sn-b.on .sn-l'])+'{color:var(--i)!important;font-weight:500!important}'
+    +ex(['.sn-items .sn-b:not(.on):hover'])+'{background:#F6F2EE!important}'
+    +HD+'.sn-items .sn-b[data-tip]:hover::after{display:none!important}'
+    +HD+'.sn-gap{height:0!important;flex:0 0 0!important;border-top:1px solid #EFE8E1;margin:5px 8px!important}'
+    +ex(['.sn-gap'])+'{display:none!important}'
+    +HD+'.sn-gt{display:none}'
+    +ex(['.sn-gt'])+'{display:block!important;font:500 10.5px/1 '+SKIN_FONT+';color:#8A8A8A;padding:10px 10px 3px;letter-spacing:.3px}'
+    +HD+'.brand{width:100%!important;justify-content:flex-start!important;padding:0 4px!important;margin:0 0 8px!important;position:relative!important;text-decoration:none}'
+    +HD+'.brand img,'+HD+'.brand .name{display:none!important}'
+    +HD+'.brand::before{content:"";width:32px;height:32px;border-radius:50%;background:#E85D8A;flex:0 0 32px}'
+    +HD+'.brand::after{content:"CIL PLANNING";display:none;font:500 14px/1 '+SKIN_FONT+';color:#2B2B2B;margin-left:9px;white-space:nowrap}'
+    +ex(['.brand::after'])+'{display:block!important}'
+    +HD+'.sn-pinb{all:unset;position:absolute;top:16px;right:12px;width:26px;height:26px;border-radius:50%;display:none;align-items:center;justify-content:center;background:#F4EFEA;color:#6E6E6E;cursor:pointer;z-index:2;box-sizing:border-box}'
+    +ex(['.sn-pinb'])+'{display:flex!important}'
+    +K+'.sn-pinb svg{width:15px!important;height:15px!important;padding:0!important;background:none!important}'
+    +'html.sn-skin.sn-pin .sn-pinb{background:#FFF0B3!important;color:#6B5200!important}'
+    +HD+'.sn-pt{--f:#F4EFEA;--i:#6E6E6E}'
+    +HD+'.header-right{align-items:flex-start!important;padding:0 2px!important;margin-top:auto!important}'
+    +HD+'.header-right>button{width:36px!important;height:36px!important;border-radius:50%!important;background:#F4EFEA!important;color:#6E6E6E!important}'
+    +K+'.sn-panel{top:10px!important;bottom:10px!important;width:260px!important;border-radius:22px!important;background:rgba(255,255,255,.92)!important;padding:16px 10px 12px!important;font-family:'+SKIN_FONT+'!important}'
+    +K+'.sn-ph b{font:500 17px/1.3 '+SKIN_FONT+'!important;letter-spacing:0!important;color:#2B2B2B!important}'
+    +K+'.sn-gh{font:500 10.5px/1 '+SKIN_FONT+'!important;color:#8A8A8A!important;letter-spacing:.3px;padding:14px 10px 5px!important}'
+    +K+'.sn-si{border-radius:999px!important;font:400 13.5px/1.25 '+SKIN_FONT+'!important;color:#2B2B2B!important;min-height:36px!important;gap:10px!important}'
+    +K+'.sn-si svg{color:#8A8A8A!important}'
+    +K+'.sn-si.on,'+K+'.sn-si.on:hover{background:var(--f)!important;color:var(--i)!important;font-weight:500!important}'
+    +K+'.sn-si.on svg{color:var(--i)!important}'
+    +K+'.sn-sw button{border-radius:999px!important;font:500 12.5px/1 '+SKIN_FONT+'!important}'
+    +K+'.sn-bd{font-family:'+SKIN_FONT+'!important;font-weight:500!important}';
+  }
+  function skinOn(){
+    try{ var q=/[?&]skin=(old|new)\b/.exec(W.location.search||''); if(q){ if(q[1]==='old') W.localStorage.setItem('nv_skin','old'); else W.localStorage.removeItem('nv_skin'); } }catch(e){}
+    try{ return W.localStorage.getItem('nv_skin')!=='old'; }catch(e){ return true; }
+  }
+  function applySkin(){
+    var html=D.documentElement; if(!skinOn()) return;
+    if(!$('cilside-skin-css')){ var st=D.createElement('style'); st.id='cilside-skin-css'; st.textContent=skinCss(); (D.head||html).appendChild(st); }
+    if(!$('cilside-skin-font')){ var lk=D.createElement('link'); lk.id='cilside-skin-font'; lk.rel='stylesheet'; lk.href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Sarabun:wght@400;500&display=swap'; (D.head||html).appendChild(lk); }
+    html.classList.add('sn-skin');
+    var pin=false; try{ pin=W.localStorage.getItem('nv_side_pin')==='1'; }catch(e){} html.classList.toggle('sn-pin',pin);
+  }
   function maskCss(){ var map={'#nt-bell':'bell','#ann-btn':'message-square-warning','#upd-btn':'sparkles','#perm-open':'shield-check','#sb-auth-btn':'user-round'}, o='';
     Object.keys(map).forEach(function(sel){ var p=ICONS[map[sel]]; if(!p) return; var u='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'); o+='html.cilside header .header-right>'+sel+',html.cilside .sn-tr>'+sel+'{--ic:url("'+u+'")}'; });
     return o; }
@@ -29161,6 +29223,8 @@ var CSMAIL=(function(){
     var pt=D.createElement('button'); pt.type='button'; pt.id='sn-pt'; pt.className='sn-b sn-pt'; pt.setAttribute('aria-label','ซ่อน/แสดงเมนูย่อย'); pt.setAttribute('data-tip','ซ่อน/แสดงเมนูย่อย'); pt.style.display='none'; top.insertBefore(pt,items.nextSibling);
     var hp=D.createElement('button'); hp.type='button'; hp.id='sn-home'; hp.className='sn-b sn-home'; hp.setAttribute('aria-label','ตั้งหน้านี้เป็นหน้าแรกของฉัน'); hp.setAttribute('data-tip','ตั้งหน้านี้เป็นหน้าแรกของฉัน'); hp.style.display='none'; hp.innerHTML=svg('house',23,1.9); top.insertBefore(hp,pt.nextSibling);
     hp.addEventListener('click',function(){ var H=W.npdHome; if(!H) return; var av=activeView(), lb=FULL[av]||av, on=D.querySelector('#sn-panel .sn-si.on span'); if(on&&on.textContent) lb+=' › '+on.textContent.trim(); H.toggle(lb); schedule(); setTimeout(schedule,60); });
+    var pin=D.createElement('button'); pin.type='button'; pin.id='sn-pin'; pin.className='sn-pinb'; pin.setAttribute('aria-label','ปักหมุดเมนู (ให้กางค้าง)'); pin.setAttribute('title','ปักหมุดเมนู'); pin.innerHTML=svg('panel-left-open',15,1.9); top.appendChild(pin);
+    pin.addEventListener('click',function(){ var on=!D.documentElement.classList.contains('sn-pin'); D.documentElement.classList.toggle('sn-pin',on); try{ W.localStorage.setItem('nv_side_pin',on?'1':'0'); }catch(e){} pin.setAttribute('aria-pressed',on?'true':'false'); });
     var panel=D.createElement('aside'); panel.id='sn-panel'; panel.className='sn-panel'; panel.setAttribute('aria-label','เมนูย่อย'); D.body.appendChild(panel);
     var tb=D.createElement('div'); tb.id='sn-top'; tb.className='sn-top'; tb.innerHTML='<button type="button" id="sn-menu" aria-label="เปิดเมนู" aria-expanded="false">'+svg('menu',24,2)+'<i class="sn-dotb" style="display:none"></i></button><b id="sn-title"></b>'; D.body.appendChild(tb);
     var hb=D.createElement('button'); hb.type='button'; hb.id='sn-help'; hb.className='sn-help'; hb.setAttribute('aria-haspopup','menu'); hb.setAttribute('aria-expanded','false'); hb.innerHTML=svg('circle-help',22,1.9)+'<i class="sn-hd"></i>'; D.body.appendChild(hb);
@@ -29204,7 +29268,7 @@ var CSMAIL=(function(){
   /* ---------- วาด ---------- */
   function renderRail(av){
     var items=$('sn-items'); if(!items) return; var vis=tabs().filter(visible), h='', last='', mk=false;
-    GROUPS.forEach(function(g){ var its=vis.filter(function(t){ return groupOf(t.getAttribute('data-view'))===g.k; }); if(!its.length) return; if(last) h+='<span class="sn-gap" aria-hidden="true"></span>'; last=g.k;
+    GROUPS.forEach(function(g){ var its=vis.filter(function(t){ return groupOf(t.getAttribute('data-view'))===g.k; }); if(!its.length) return; if(last) h+='<span class="sn-gap" aria-hidden="true"></span>'; h+='<span class="sn-gt" aria-hidden="true">'+esc(g.t)+'</span>'; last=g.k;
       its.forEach(function(t){ var v=t.getAttribute('data-view'), on=(v===av), p=PAL[g.k];
         if(MKT.indexOf(v)>=0){ if(mk) return; mk=true; on=MKT.indexOf(av)>=0; h+='<button type="button" class="sn-b'+(on?' on':'')+'" data-v="mkt" data-tip="Marketing" aria-label="Marketing"'+(on?' aria-current="page"':'')+' style="--f:'+p[0]+';--i:'+p[1]+'">'+svg('megaphone',22,on?2.1:1.9)+'<span class="sn-l">Marketing</span></button>'; return; }
         h+='<button type="button" class="sn-b'+(on?' on':'')+'" data-v="'+esc(v)+'" data-tip="'+esc(FULL[v]||v)+'" aria-label="'+esc(FULL[v]||v)+'"'+(on?' aria-current="page"':'')+' style="--f:'+p[0]+';--i:'+p[1]+'">'+svg(VICON[v]||'circle',22,on?2.1:1.9)+'<span class="sn-l">'+esc(FULL[v]||v)+'</span></button>'; }); });
@@ -29254,7 +29318,7 @@ var CSMAIL=(function(){
     if(!nav()||!D.querySelector('header .header-top')) return;
     if(D.documentElement.classList.contains('cilnav')) return;   /* เมนูบนเดิมทำงานแล้ว (โหลดสลับลำดับ) → ไม่ทำซ้อน */
     if(!$('cilside-css')){ var st=D.createElement('style'); st.id='cilside-css'; st.textContent=CSS+maskCss(); (D.head||D.documentElement).appendChild(st); }
-    D.documentElement.classList.add('cilside'); S.touch=narrow(); D.documentElement.classList.toggle('sn-touch',S.touch);
+    applySkin(); D.documentElement.classList.add('cilside'); S.touch=narrow(); D.documentElement.classList.toggle('sn-touch',S.touch);
     if(!wire()){ D.documentElement.classList.remove('cilside'); return; }
     render(); W.addEventListener('resize',function(){ mode(); });
     W.__cilSide={S:S,render:schedule,setPanel:setPanel,open:function(){ setOpen(true); },close:function(){ setOpen(false); },go:goView,adapters:AD};
