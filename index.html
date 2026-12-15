@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="npd-build" content="20261215-1751">
+<meta name="npd-build" content="20261215-1837">
 <style id="npd-prefresh-css">html.npd-load{background:linear-gradient(135deg,#DDE8F5,#F3E4EC)!important}html.npd-load body{visibility:hidden!important}html.npd-load::after{content:"";position:fixed;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#E85D8A;animation:npdLd 1.1s ease-in-out infinite}@keyframes npdLd{0%,100%{transform:scale(.7);opacity:.55}50%{transform:scale(1);opacity:1}}html.npd-pre body{visibility:hidden}html.npd-hdr header{display:none!important}@media (min-width:760px) and (hover:hover){html.npd-hdr body{padding-left:80px}}</style>
 <script id="npd-prefresh-2026-12-14">
 /* กันหน้าเว็บ “เวอร์ชันเก่า/เมนูเดิม” วาบตอนเปิด/รีเฟรช — โชว์หน้าขาวให้สั้นที่สุด:
@@ -447,6 +447,45 @@
   .t-label small{display:block; font-weight:400; color:var(--ink-soft); font-size:11px; margin-top:1px;}
   .t-date{color:var(--blue-ink); font-size:13px; font-weight:600; margin-top:2px;}
   .t-date.tbc{color:var(--gray); font-weight:400;}
+
+  /* ===== Timeline modal (2026-12-15): การ์ดเรียงอ่านง่าย + แถบสรุป + ปุ่ม Copy Timeline ===== */
+  .modal-header .tm-copybtn{align-self:flex-start; padding:7px 12px; border:1px solid #D5E1EF; border-radius:8px; background:#fff; color:#2F6DA8; font:600 12.5px 'Anuphan','Prompt',sans-serif; cursor:pointer; white-space:nowrap; margin-left:8px;}
+  .modal-header .tm-copybtn:hover{background:#EEF3FA;}
+  .tl-sum{background:#FBF8F5; border:1px solid #ECE3D9; border-radius:14px; padding:12px 14px; margin:0 0 16px;}
+  .tl-sum-top{display:flex; justify-content:space-between; align-items:baseline; font-size:13px; color:#443025;}
+  .tl-sum-top span{font-size:12px; color:#8A7B6F;}
+  .tl-bar{height:8px; background:#EFE8E0; border-radius:8px; margin:8px 0 6px; overflow:hidden;}
+  .tl-bar i{display:block; height:100%; border-radius:8px; background:linear-gradient(90deg,#9DB8D6,#8FD3B6);}
+  .tl-next{font-size:12.5px; color:#6E5F54;}
+  .timeline{border-left:0 !important; margin-left:6px !important; padding-left:22px !important; position:relative;}
+  .timeline::before{content:''; position:absolute; left:6px; top:10px; bottom:10px; width:2px; background:#E6DDD2; border-radius:2px;}
+  .t-item{padding-bottom:10px !important;}
+  .t-dot{left:-22px !important; top:16px !important; width:12px !important; height:12px !important; box-sizing:content-box;}
+  .t-dot.late{background:#E26B5A; box-shadow:0 0 0 1px #E26B5A;}
+  .t-card{display:flex; justify-content:space-between; align-items:center; gap:12px; background:#fff; border:1px solid #ECE3D9; border-radius:13px; padding:10px 14px;}
+  .t-item-focus .t-card{border-color:#9DB8D6; background:#F4F8FD;}
+  .t-card .t-label{flex:1; min-width:0; font-size:13.5px;}
+  .t-right{text-align:right; flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; gap:3px;}
+  .t-right .t-date{margin:0 !important; font-size:14px !important; color:#2F5F8F;}
+  .t-right .t-date.tbc{color:#B3A79B; font-size:12.5px !important; font-weight:500;}
+  .t-st{display:flex; flex-direction:column; align-items:flex-end; gap:2px;}
+  .tl-pill{font-size:11px; font-weight:600; padding:2px 9px; border-radius:999px; background:#EFE8E0; color:#6E5F54;}
+  .tl-pill.plan{background:#EAF2FD; color:#2563EB;} .tl-pill.ok,.tl-pill.early{background:#E3F5EC; color:#1E8E5A;} .tl-pill.late{background:#FDE8E4; color:#B0432E;} .tl-pill.soon{background:#FFF1D6; color:#8A5A00;}
+  .tl-sub{font-size:11px; color:#8A7B6F;}
+  #tlc-ov{position:fixed; inset:0; z-index:100050; background:rgba(68,48,37,.45); display:none; align-items:flex-start; justify-content:center; overflow:auto; padding:30px 12px;}
+  #tlc-ov.open{display:flex;}
+  #tlc-ov .tlc-md{background:#fff; border-radius:18px; width:100%; max-width:680px; padding:20px 22px; box-shadow:0 20px 60px rgba(0,0,0,.3); font-size:13.5px; color:#443025;}
+  #tlc-ov h3{margin:0 0 4px; font:700 17px 'Anuphan','Prompt',sans-serif;} #tlc-ov .tlc-soft{color:#8A7B6F; font-size:12.5px;}
+  #tlc-ov .tlc-chips{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 14px;} #tlc-ov .tlc-chips span{background:#EAF2FD; color:#2563EB; border-radius:999px; padding:3px 10px; font-size:12px;}
+  #tlc-ov .tlc-box{background:#FBF8F5; border:1px solid #ECE3D9; border-radius:14px; padding:12px 14px; margin-bottom:12px;}
+  #tlc-ov label.tlc-opt{display:flex; gap:9px; align-items:flex-start; padding:6px 0; cursor:pointer;} #tlc-ov label.tlc-opt small{display:block; color:#8A7B6F; font-size:12px;}
+  #tlc-ov input[type=text], #tlc-ov input[type=date], #tlc-ov select{height:38px; border:1px solid #E3D9CE; border-radius:10px; padding:0 10px; background:#fff; font:inherit; box-sizing:border-box;}
+  #tlc-ov .tlc-list{max-height:260px; overflow:auto; border:1px solid #ECE3D9; border-radius:12px; margin-top:8px;}
+  #tlc-ov .tlc-row{display:flex; gap:10px; align-items:center; padding:8px 12px; border-bottom:1px solid #F3EDE6; cursor:pointer;} #tlc-ov .tlc-row:last-child{border-bottom:0;} #tlc-ov .tlc-row:hover{background:#FBF8F5;}
+  #tlc-ov .tlc-row b{color:#8A5A3C; flex:0 0 auto;} #tlc-ov .tlc-row span{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;} #tlc-ov .tlc-row em{font-style:normal; font-size:11.5px; color:#8A7B6F; flex:0 0 auto;}
+  #tlc-ov .tlc-ft{display:flex; gap:8px; justify-content:flex-end; align-items:center; margin-top:14px; flex-wrap:wrap;}
+  #tlc-ov .tlc-btn{height:40px; padding:0 18px; border-radius:11px; border:1px solid #E3D9CE; background:#fff; font:600 13px 'Anuphan','Prompt',sans-serif; cursor:pointer;}
+  #tlc-ov .tlc-btn.pri{background:linear-gradient(135deg,#F7A8C4,#EE7FA5); border:0; color:#fff;} #tlc-ov .tlc-btn[disabled]{opacity:.45; cursor:not-allowed;}
   .modal-canva{display:block; text-align:center; margin:18px 20px 20px; padding:10px; background:var(--blue-deep); color:#fff; border-radius:10px; text-decoration:none; font-weight:600; font-size:13.5px;}
   .modal-canva:hover{background:var(--blue-ink);}
   .alert-banner{background:var(--danger); color:#fff; padding:10px 14px; border-radius:10px; font-weight:600; font-size:13px; margin-bottom:16px; display:block;}
@@ -2963,10 +3002,12 @@ body #view-office .ofc-wrap{ max-width:none; }   /* มี body นำหน้�
         <div id="tm-type" style="margin-top:4px; display:flex; align-items:center; gap:8px;"></div>
       </div>
       <button type="button" class="btn-sm ghost" id="tm-edit" style="display:none;margin-left:auto;align-self:flex-start;padding:7px 12px;border:none;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;background:var(--blue-pale);color:var(--blue-ink);" title="แก้ไขข้อมูลและวันที่ของสินค้านี้"><i class="pico pico-edit" aria-hidden="true"></i>แก้ไข</button>
+      <button type="button" id="tm-copy" class="tm-copybtn" style="display:none;" title="คัดลอกวันที่ในไทม์ไลน์นี้ไปใช้กับสินค้าอื่น">📋 Copy Timeline</button>
       <button class="modal-close" onclick="closeTimeline()">✕</button>
     </div>
     <div class="modal-body">
       <div id="tm-remark"></div>
+      <div id="tm-summary"></div>
       <div id="tm-alert"></div>
       <div class="timeline" id="tm-timeline"></div>
       <div id="tm-history"></div>
@@ -7946,7 +7987,8 @@ function openTimeline(idx, focusKey, focusActual){
   document.getElementById('tm-name').textContent = p.name;
   /* ปุ่มแก้ไขลัด (tm-edit): คนมีสิทธิ์แก้ Product Info เท่านั้น → ปิดไทม์ไลน์แล้วเปิดฟอร์มแก้ไขของสินค้านี้ */
   (function(){ const eb=document.getElementById('tm-edit'); if(!eb) return; let ok=false; try{ ok=!!(p.sku && typeof canEditArea==='function' && canEditArea('products')); }catch(e){}
-    eb.style.display = ok ? '' : 'none'; eb.onclick = ok ? (()=>{ const sku=String(p.sku).trim(); closeTimeline(); openProductEditor(sku); }) : null; })();
+    eb.style.display = ok ? '' : 'none'; eb.onclick = ok ? (()=>{ const sku=String(p.sku).trim(); closeTimeline(); openProductEditor(sku); }) : null;
+    const cb=document.getElementById('tm-copy'); if(cb){ cb.style.display = ok ? '' : 'none'; cb.onclick = ok ? (()=>{ try{ tlcOpen(String(p.sku).trim()); }catch(e){ toast('เปิดหน้าคัดลอกไม่ได้: '+e.message,'err'); } }) : null; } })();
   document.getElementById('tm-sku').textContent = [p.sku, p.barcode].filter(Boolean).join(' · ') || 'SKU / Barcode TBC';
   document.getElementById('tm-type').innerHTML = brandBadge(p,22) + typeBadge(p) + categoryBadge(p);
   const lotLine = document.getElementById('tm-lot');
@@ -7986,20 +8028,21 @@ function openTimeline(idx, focusKey, focusActual){
   document.getElementById('tm-timeline').innerHTML = focusBanner + sorted.map(m=>{
     const d = m.d;
     const isFocus = focusField && m.key===focusField;
-    let dotClass = 'tbc', mainHtml = '<span class="t-date tbc">TBC</span>', subHtml = '';
+    let dotClass = 'tbc', mainHtml = '<div class="t-date tbc">ยังไม่กำหนด</div>', subHtml = '';
     if(d.deadline || d.actual){
       const eff = d.actual || d.deadline;
       const effObj = new Date(eff+"T00:00:00");
-      dotClass = effObj <= today ? 'done' : '';
+      dotClass = d.actual ? 'done' : (effObj < today ? 'late' : '');
       mainHtml = `<div class="t-date">${formatDate(effObj)}</div>`;
       if(d.actual && d.deadline){
         const v = varianceDays(d);
-        if(v > 0) subHtml = `<div style="color:var(--danger); font-size:11.5px; font-weight:600;">${v} day(s) late</div><div style="color:var(--ink-soft); font-size:11px;">deadline ${formatDate(new Date(d.deadline+"T00:00:00"))}</div>`;
-        else if(v < 0) subHtml = `<div style="color:var(--ok); font-size:11.5px; font-weight:600;">${-v} day(s) early</div><div style="color:var(--ink-soft); font-size:11px;">deadline ${formatDate(new Date(d.deadline+"T00:00:00"))}</div>`;
-        else subHtml = `<div style="color:var(--ok); font-size:11.5px; font-weight:600;">On time</div>`;
+        if(v > 0) subHtml = `<span class="tl-pill late">ช้า ${v} วัน</span><span class="tl-sub">กำหนดเดิม ${formatDate(new Date(d.deadline+"T00:00:00"))}</span>`;
+        else if(v < 0) subHtml = `<span class="tl-pill early">เร็วกว่า ${-v} วัน</span><span class="tl-sub">กำหนดเดิม ${formatDate(new Date(d.deadline+"T00:00:00"))}</span>`;
+        else subHtml = `<span class="tl-pill ok">เสร็จตรงเวลา</span>`;
       } else if(d.deadline && !d.actual){
-        subHtml = `<div style="color:var(--gray); font-size:11px;">Deadline — not completed yet</div>`;
-      }
+        const dl=Math.round((effObj-today)/86400000);
+        subHtml = dl<0 ? `<span class="tl-pill late">เลยกำหนด ${-dl} วัน</span>` : (dl===0 ? `<span class="tl-pill soon">กำหนดวันนี้</span>` : `<span class="tl-pill plan">กำหนด · อีก ${dl} วัน</span>`);
+      } else if(d.actual && !d.deadline){ subHtml = `<span class="tl-pill ok">เสร็จแล้ว</span>`; }
     }
     const fileUrl = (p.links && p.links[m.key]) ? p.links[m.key] : '';
     const fileHtml = fileUrl
@@ -8007,12 +8050,15 @@ function openTimeline(idx, focusKey, focusActual){
       : '';
     return `<div class="t-item${isFocus?' t-item-focus':''}"${isFocus?' id="tm-focus-item"':''}>
       <div class="t-dot ${dotClass}"></div>
-      <div class="t-label">${m.label}<small>${m.th}</small></div>
-      ${mainHtml}
-      ${subHtml}
-      ${fileHtml}
+      <div class="t-card">
+        <div class="t-label">${m.label}<small>${m.th}</small></div>
+        <div class="t-right">${mainHtml}<div class="t-st">${subHtml}</div>${fileHtml}</div>
+      </div>
     </div>`;
   }).join('');
+  (function(){ const box=document.getElementById('tm-summary'); if(!box) return; const tot=sorted.length, set=sorted.filter(m=>m.d.deadline||m.d.actual).length, done=sorted.filter(m=>m.d.actual).length;
+    const nxt=sorted.find(m=>!m.d.actual && m.d.deadline && new Date(m.d.deadline+'T00:00:00')>=today);
+    box.innerHTML = `<div class="tl-sum"><div class="tl-sum-top"><b>เสร็จแล้ว ${done}/${tot}</b><span>ตั้งวันแล้ว ${set} ช่อง</span></div><div class="tl-bar"><i style="width:${Math.round(done/tot*100)}%"></i></div>${nxt?`<div class="tl-next">ถัดไป: <b>${esc(nxt.th||nxt.label)}</b> · ${formatDate(new Date(nxt.d.deadline+'T00:00:00'))}</div>`:''}</div>`; })();
   if(focusField){ setTimeout(()=>{ const fe=document.getElementById('tm-focus-item'); if(fe){ try{ fe.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){} } }, 140); }
 
   const historyEl = document.getElementById('tm-history');
@@ -11644,81 +11690,6 @@ async function flushPendingNow(){
   // Script drop some (concurrent-execution limit), which looked like "nothing sent".
   const send1 = async (payload)=>{ const b=JSON.stringify(payload); if(b.length>maxBody) maxBody=b.length; await postToSheet(payload); await new Promise(r=>setTimeout(r,600)); };
   for(const sku of Object.keys(ps.edits)){ const raw=ps.edits[sku]; if(raw && typeof raw.image==='string' && raw.image.length>maxImg) maxImg=raw.image.length; const s=sanitizeRowForSheet(minimizeProductRow(raw)); droppedImg+=s.droppedImg; await send1({target:'products',action:'upsert',token:cfg.token,keyValue:sku,sku,row:s.row}); }
-  for(const sku of (ps.deletes||[])){ await send1({target:'products',action:'delete',token:cfg.token,keyValue:sku,sku}); }
-  for(const e of getUpdatesLocal()){ const row=Object.assign({}, e); if(!row['Next Due']) row['Next Due']=(row.NextDue||row.nextDue||''); const s=sanitizeRowForSheet(row); droppedImg+=s.droppedImg; await send1({target:'updates',action:'append',token:cfg.token,row:s.row}); }
-  const ns=getNoticeStore();
-  for(const e of ns.appends){ await send1({target:'notice',action:'append',token:cfg.token,row:e}); }
-  for(const m of Object.keys(ns.edits)){ await send1({target:'notice',action:'upsert',token:cfg.token,keyValue:m,row:ns.edits[m]}); }
-  for(const m of ns.deletes){ await send1({target:'notice',action:'delete',token:cfg.token,keyValue:m}); }
-  // Give the Sheet time to commit, then re-read — each loader auto-prunes its pending.
-  if(banner) banner.innerHTML='⏳ ส่งแล้ว กำลังตรวจยืนยันกับ Supabase…';
-  await new Promise(r=>setTimeout(r, 5000));
-  await reloadEverything(true);
-  // NOTE: we intentionally do NOT clear pending by sku-existence — for an existing product the
-  // sku is always present, so that wrongly dropped edits before the update was confirmed, which
-  // LOST data. Pending is only cleared by autoPrune when the Sheet's values actually match.
-  if(typeof updateSyncStatus==='function') updateSyncStatus();
-  const after = (typeof totalPending==='function') ? totalPending() : 0;
-  const synced = Math.max(0, before - after);
-  const imgNote = droppedImg ? ` · ข้ามรูปในเครื่อง ${droppedImg} รูป (อัปใหม่ด้วยปุ่ม 📎)` : '';
-  if(after>0){
-    // diagnose IN-APP why each remaining product didn't confirm (so no console is needed)
-    const ps2=getPendingStore();
-    const bySku={}; (SHEET_ROWS||[]).forEach(r=>{ const k=(r.sku||'').trim(); if(k) bySku[k]=r; });
-    const diag=Object.keys(ps2.edits).slice(0,4).map(sku=>{
-      const s=bySku[sku];
-      if(!s) return sku+' → ยังไม่อยู่ใน Supabase';
-      const d=PRODUCT_COLUMNS.filter(c=>c!=='image').find(c=>{ let a=String(ps2.edits[sku][c]||'').trim(), b=String(s[c]||'').trim(); if(/_deadline$|_actual$/.test(c)||c==='exp'||c==='saleHaltDate'){ a=parseSheetDate(a)||a; b=parseSheetDate(b)||b; } else if(c==='category'||c==='type'||c==='brand'){ a=a.toLowerCase(); b=b.toLowerCase(); } return a!==b; });
-      return sku+(d?(' → ต่างที่ '+d):' → ตรง (รอ Supabase)');
-    }).join(' · ');
-    const sizeNote = ` · [ข้อมูลส่งใหญ่สุด ${maxBody.toLocaleString()} ตัว · รูปในเครื่องยาวสุด ${maxImg.toLocaleString()} ตัว]`;
-    console.log('[flush] ยังไม่ยืนยัน:', diag, '| maxBody=', maxBody, 'maxImg=', maxImg);
-    if(banner){
-      banner.style.display=''; banner.style.background='#FEF3C7'; banner.style.color='#92400E'; banner.style.borderBottomColor='#F0C040';
-      banner.innerHTML = `ส่งขึ้นแล้ว ${synced} · ยังไม่ยืนยัน <b>${after}</b>: ${esc(diag)}${esc(sizeNote)}${imgNote}&nbsp; <button onclick="flushPendingNow()" style="background:#92400E; color:#fff; border:none; border-radius:6px; padding:4px 12px; font-weight:700; cursor:pointer;">↻ ลองอีกครั้ง</button>`;
-    }
-    toast('ส่งขึ้นแล้ว '+synced+' · ยังเหลือ '+after+' รายการ','info');
-  } else {
-    if(banner) banner.style.display='none';
-    toast('✅ ส่งขึ้น Supabase สำเร็จทั้งหมด — ทั้งทีมเห็นแล้ว'+imgNote,'ok');
-  }
-}
-function autoFixSyncEndpoint(){
-  try{ localStorage.removeItem('npd_write_cfg'); }catch(e){}   // fall back to the built-in default (known-good) endpoint
-  toast('รีเซ็ตการตั้งค่าเป็นค่ากลางแล้ว — กำลังส่งข้อมูลที่ค้าง + ตรวจใหม่','ok');
-  setTimeout(async ()=>{
-    // push whatever was stuck locally (unsynced edits) up to the Sheet now that it works
-    if(typeof totalPending==='function' && totalPending()>0){ flushPendingNow(); }
-    else { await reloadEverything(true); checkSheetHealth(); }
-  }, 400);
-}
-async function clearLocalEdits(){
-  if(totalPending()===0){ toast('ไม่มีข้อมูลที่แก้ในเครื่อง','info'); return; }
-  if(!(await uiConfirm('ล้างข้อมูลที่แก้ในเครื่องนี้ทั้งหมด (สินค้า/บันทึก/สถานะงาน/ประกาศ) แล้วใช้ค่าจาก Supabase?\n(ข้อมูลที่ยังไม่ได้ซิงค์จะหายไป)'))) return;
-  savePendingStore({edits:{}, deletes:[]});
-  saveUpdatesLocal([]);
-  saveNoticeStore({edits:{},appends:[],deletes:[]});
-  rebuildProducts();
-  if(typeof rebuildUpdateLogs==='function') rebuildUpdateLogs();
-  if(typeof rebuildNotices==='function') rebuildNotices();
-  renderAll(); renderNotices();
-  if(typeof renderTeamUpdates==='function') renderTeamUpdates();
-  toast('ล้างข้อมูลในเครื่องแล้ว','ok');
-}
-
-/* ---------- CSV export (backup / manual paste) ---------- */
-function getMergedRawRows(){
-  const store=getPendingStore(); const bySku={}, order=[];
-  SHEET_ROWS.forEach((r,i)=>{ const k=(r.sku||'').trim()||('__s'+i); if(!(k in bySku))order.push(k); bySku[k]=r; });
-  Object.keys(store.edits).forEach(sku=>{ if(!(sku in bySku))order.push(sku); bySku[sku]=store.edits[sku]; });
-  (store.deletes||[]).forEach(sku=>{ delete bySku[sku]; });
-  return order.map(k=>bySku[k]).filter(r=>r&&r.name);
-}
-function exportProductsCsv(){
-  const data=getMergedRawRows().map(r=>{ const o={}; PRODUCT_COLUMNS.forEach(c=>o[c]=(r[c]!=null?r[c]:'')); return o; });
-  const csv=Papa.unparse({fields:PRODUCT_COLUMNS, data});
-  const blob=new Blob(['﻿'+csv], {type:'text/csv;charset=utf-8;'});
- & raw.image.length>maxImg) maxImg=raw.image.length; const s=sanitizeRowForSheet(minimizeProductRow(raw)); droppedImg+=s.droppedImg; await send1({target:'products',action:'upsert',token:cfg.token,keyValue:sku,sku,row:s.row}); }
   for(const sku of (ps.deletes||[])){ await send1({target:'products',action:'delete',token:cfg.token,keyValue:sku,sku}); }
   for(const e of getUpdatesLocal()){ const row=Object.assign({}, e); if(!row['Next Due']) row['Next Due']=(row.NextDue||row.nextDue||''); const s=sanitizeRowForSheet(row); droppedImg+=s.droppedImg; await send1({target:'updates',action:'append',token:cfg.token,row:s.row}); }
   const ns=getNoticeStore();
@@ -36146,4 +36117,134 @@ var CSMAIL=(function(){
     try{
       if(st.v==='content'){ var b=document.querySelector('[id^="cc-nav-"].subnav-active'); if(b) st.s=b.id.replace('cc-nav-',''); }
       else if(st.v==='graphic' && typeof window.gfxViewState==='function'){ var g=window.gfxViewState(); st.p=g.p||''; st.s=g.p?(g.s||''):''; }
-      else if(st.v==='team'){ var a=document.querySelector('.npd-ddi.active');
+      else if(st.v==='team'){ var a=document.querySelector('.npd-ddi.active'); if(a && /^subnav-/.test(a.id)) st.s=a.id.replace('subnav-',''); }
+      else if(st.v==='game' && typeof window.gmCur==='function') st.s=window.gmCur()||'';
+      else if(st.v==='fortune' && typeof window.ftViewState==='function') st.s=(window.ftViewState()||{}).s||'';
+      else if(st.v==='sales' && typeof window.csViewState==='function') st.s=(window.csViewState()||{}).s||'';
+      else if(st.v==='kol' && typeof window.kolViewState==='function'){ var kv=window.kolViewState()||{}; st.s=kv.s||''; st.p=kv.p||''; st.c=kv.c||''; }
+      else if(st.v==='strategy' && typeof window.stgViewState==='function'){ var sg0=window.stgViewState()||{}; st.s=sg0.s||''; }   /* strategy-1214 */
+      else if(st.v==='event' && typeof window.evtViewState==='function'){ var evs0=window.evtViewState()||{}; st.s=evs0.s||''; }   /* event-1126 */
+      else if(st.v==='calendar'){ st.p=calMonthTok(); }
+      else if(st.v==='branding' && typeof window.brdViewState==='function'){ var bv=window.brdViewState(); st.s=bv.s||''; st.p=bv.p||''; }
+    }catch(e){}
+    try{ var ov=document.getElementById('cc-card-overlay'); if(ov && ov.classList.contains('open') && typeof window.ccCurrentCard==='function') st.c=window.ccCurrentCard()||''; }catch(e){}   // การ์ดที่เปิดอยู่ → อยู่ใน URL (ก็อปลิงก์/รีเฟรชแล้วเปิดการ์ดเดิม)
+    try{ if(st.v==='sales' && typeof window.csCurrentCase==='function') st.c=window.csCurrentCase()||''; }catch(e){}   // เคส Customer Service ที่เปิดอยู่
+    try{ if(st.v==='branding' && typeof window.brdCurrentCard==='function') st.c=window.brdCurrentCard()||''; }catch(e){}   // การ์ด Branding ที่เปิดอยู่
+    try{ if(!st.c && pend.c && pend.v===st.v) st.c=pend.c; }catch(e){}   // การ์ด/งานที่กำลังรอข้อมูลมาเปิด ยังคงอยู่ในลิงก์
+    try{ st.m=winCur(); }catch(e){}   // หน้าต่างอื่นที่เปิดค้าง (Info · ไทม์ไลน์ · กิจกรรมปฏิทิน · รายวัน)
+    return st;
+  }
+  function save(){
+    if(window.__NPD_LOCK==='locked') return;   // ด่านล็อกอินอยู่ → แอปไม่ได้บูต อย่าทับลิงก์ #v=… ที่เปิดมา (ไม่งั้นล็อกอินแล้วลิงก์หาย)
+    var st=current(); if(!st) return;
+    var q=new URLSearchParams(); q.set('v',st.v); if(st.s) q.set('s',st.s); if(st.p) q.set('p',st.p); if(st.c) q.set('c',st.c); if(st.m) q.set('m',st.m);
+    var h='#'+q.toString();
+    if(location.hash!==h){ try{ history.replaceState(null,'',location.pathname+location.search+h); }catch(e){} }
+  }
+
+  /* ===== rv2-1109 — จำ “หน้าต่างที่เปิดค้างไว้” + ตำแหน่งเลื่อนหน้า =====
+     หน้าต่างแต่ละชนิดลงทะเบียนใน WINS: fn = ฟังก์ชันที่เปิด (ครอบไว้เพื่อจำว่าเปิดอะไร) · on() = ตอนนี้เปิดอยู่ไหม · id(args) = รหัสที่ใช้เปิดซ้ำ · go(id,last) = เปิดซ้ำ (0 = ข้อมูลยังไม่มา ลองใหม่)
+     ลิงก์: m=<ชนิด>:<รหัส> · ถ้าหน้าต่างปิดอยู่ → ไม่มี m · ตำแหน่งเลื่อนเก็บใน sessionStorage (เฉพาะแท็บนี้ · เฉพาะตอนรีเฟรช)
+     pend = ลิงก์ที่กำลังรอข้อมูลมาเปิด (m / c) → คงไว้ใน URL จนเปิดได้ (กันรีเฟรชซ้ำตอนข้อมูลช้าแล้วหาย) */
+  function ovOn(id,cls){ var o=document.getElementById(id); return !!(o && o.classList.contains(cls||'open')); }
+  function prodList(){ try{ return (typeof PRODUCTS!=='undefined' && PRODUCTS && PRODUCTS.length)?PRODUCTS:null; }catch(e){ return null; } }
+  var LAST={}, pend={m:'',c:'',v:''};
+  function actV(){ var t=document.querySelector('#nav .tab.active'); return t?(t.getAttribute('data-view')||''):''; }
+  var WINS=[
+    {k:'fs', fn:'openFinalSheet', on:function(){ return ovOn('fs-overlay'); }, id:function(a){ return a[0]||''; },
+      go:function(id){ var L=prodList(); if(!L||!L.some(function(p){ return p.sku===id; })) return 0; window.openFinalSheet(id); return 1; }},
+    {k:'tl', fn:'openTimeline', on:function(){ return ovOn('modal-overlay'); },
+      id:function(a){ var L=prodList(), p=L&&L[a[0]]; return p?((p.sku?'s':'n')+(p.sku||p.name||'')):''; },
+      go:function(id){ var L=prodList(); if(!L) return 0; var key=id.slice(1), isS=id.charAt(0)==='s', ix=-1; L.forEach(function(p,i){ if(ix<0 && (isS?p.sku===key:(!p.sku && p.name===key))) ix=i; }); if(ix<0) return 0; window.openTimeline(ix); return 1; }},
+    {k:'ev', fn:'openEventDetail', on:function(){ return ovOn('ev-detail-overlay'); }, id:function(a){ return a[0]||''; },
+      go:function(id){ var f=(typeof eventById==='function')?eventById(id):null; if(!f) return 0; window.openEventDetail(id); return 1; }},
+    {k:'cd', fn:'openCalDay', on:function(){ return ovOn('cc-day-overlay'); }, id:function(a){ return a[0]||''; },
+      go:function(id,last){ if(!last && !(window.CONTENT_CAL && window.CONTENT_CAL.length)) return 0; window.openCalDay(id); return 1; }}
+  ];
+  function winTrack(){ WINS.forEach(function(w){ var f=window[w.fn]; if(typeof f!=='function' || f.__rv) return;
+    var g=function(){ try{ var i=w.id(arguments); if(i) LAST[w.k]=i; }catch(e){} return f.apply(this,arguments); }; g.__rv=1; window[w.fn]=g; }); }
+  function winCur(){ for(var i=0;i<WINS.length;i++){ var w=WINS[i]; try{ if(LAST[w.k] && w.on()) return w.k+':'+LAST[w.k]; }catch(e){} } return pend.m||''; }
+  function openLinkedWin(m){ if(!m) return; var ix=String(m).indexOf(':'); if(ix<1) return; var k=m.slice(0,ix), id=m.slice(ix+1), w=null;
+    WINS.forEach(function(x){ if(x.k===k) w=x; }); if(!w || !id) return; var tries=0; pend.m=m;
+    (function go(){ var last=tries>=60, r=0; try{ r=w.go(id,last); }catch(e){ r=0; } if(r){ pend.m=''; return; } if(++tries<70) setTimeout(go,500); else pend.m=''; })(); }
+  function openKolLinked(c){ if(!c) return; var parts=String(c).split('.'), id=parts[0], jt=parts[1]||'', tries=0; pend.c=c; pend.v=actV();
+    (function go(){ var r=(typeof window.kolOpenLinked==='function')?window.kolOpenLinked(id,jt):0;
+      if(r===1){ pend.c=''; return; } if(r===-1){ pend.c=''; if(typeof toast==='function') toast('ไม่พบงานนี้ (อาจถูกลบไปแล้ว)','info'); return; }
+      if(++tries<70) setTimeout(go,500); else pend.c=''; })(); }
+  /* ปฏิทินหลัก: เดือนที่ดูอยู่ (เก็บเมื่อไม่ใช่เดือนปัจจุบัน) */
+  function calMonthTok(){ try{ var n=new Date(); if(calDisplayYear===n.getFullYear() && calMonthIndex===n.getMonth()) return ''; var m=calMonthIndex+1; return calDisplayYear+'-'+(m<10?'0':'')+m; }catch(e){ return ''; } }
+  function calGoMonth(p){ try{ var m=/^(\d{4})-(\d{1,2})$/.exec(String(p||'')); if(!m) return; var y=+m[1], mi=(+m[2])-1; if(mi<0||mi>11) return; if(typeof currentYear!=='undefined' && y!==currentYear) return;
+    calDisplayYear=y; calMonthIndex=mi; if(typeof renderStockCalendarGrid==='function') renderStockCalendarGrid(); }catch(e){} }
+  /* ตำแหน่งเลื่อนหน้า: เก็บตอนเลื่อน/ปิดหน้า → คืนหลังรีเฟรช (รอจนหน้ายาวพอ; ผู้ใช้เลื่อนเองก่อน = เลิกคืน) */
+  var SKEY='rv_scroll_2026-11-09', armed=false, scrollPending=false;
+  function pageKey(s){ return s?[s.v,s.s,s.p].join('|'):''; }
+  function saveScroll(){ if(!armed) return; try{ var k=pageKey(current()); if(!k) return; sessionStorage.setItem(SKEY,JSON.stringify({k:k,y:Math.round(window.pageYOffset||0)})); }catch(e){} }
+  function restoreScroll(st){
+    var d=null; try{ d=JSON.parse(sessionStorage.getItem(SKEY)||'null'); }catch(e){}
+    var nav=''; try{ nav=(performance.getEntriesByType('navigation')[0]||{}).type||''; }catch(e){}
+    if(!d || d.k!==pageKey(st) || !(d.y>40) || (nav && nav!=='reload' && nav!=='back_forward')){ armed=true; return; }
+    scrollPending=true;
+    var y=d.y, tries=0, stable=0, moved=false, evs=['wheel','touchstart','keydown','mousedown'];
+    function mv(){ moved=true; }
+    evs.forEach(function(n){ window.addEventListener(n,mv,true); });
+    var iv=setInterval(function(){
+      var done=moved || ++tries>48;
+      if(!done){ var max=document.documentElement.scrollHeight-window.innerHeight;
+        if(max>=y-2){ if(Math.abs((window.pageYOffset||0)-y)>3) window.scrollTo(0,y); if(++stable>=6) done=true; } else stable=0; }
+      if(done){ clearInterval(iv); evs.forEach(function(n){ window.removeEventListener(n,mv,true); }); armed=true; }
+    },250);
+  }
+  var scT=0; window.addEventListener('scroll',function(){ if(scT) clearTimeout(scT); scT=setTimeout(saveScroll,300); },{passive:true});
+  var restored=false;
+  /* เปิดการ์ดจากลิงก์ (#...&c=<id>): รอข้อมูลโหลดแล้วเปิดโมดัล */
+  function openLinkedCard(id){ if(!id) return; var tries=0; pend.c=id; pend.v=actV();
+    (function go(){ var f=(typeof window.ccFindCard==='function')?window.ccFindCard(id):null;
+      if(f && typeof window.openCardModal==='function'){ pend.c=''; window.openCardModal(id); return; }
+      if(++tries<70) setTimeout(go,500); else { pend.c=''; if(typeof toast==='function') toast('ไม่พบการ์ดนี้ (อาจถูกลบไปแล้ว)','info'); } })(); }
+  function clearEarly(){ var e=document.getElementById('rv-early-css'); if(e) e.textContent=''; }
+  function applySub(st){
+    try{
+      if(st.v==='content' && st.s && typeof window.switchContentSub==='function') window.switchContentSub(st.s);
+      else if(st.v==='graphic' && st.p){ if(typeof window.gfxOpenPerson==='function'){ window.gfxOpenPerson(st.p); if(st.s && st.s!=='board' && typeof window.gfxSetSub==='function') window.gfxSetSub(st.s); } }
+      else if(st.v==='team' && st.s && typeof window.switchTeamSubview==='function') window.switchTeamSubview(st.s);
+      else if(st.v==='game' && st.s && typeof window.gmOpen==='function') window.gmOpen(st.s);
+      else if(st.v==='fortune' && st.s && typeof window.ftSetKind==='function') window.ftSetKind(st.s);
+      else if(st.v==='sales' && typeof window.csSetSub==='function') window.csSetSub(st.s,st.p);
+      else if(st.v==='kol' && st.s && typeof window.kolSetSub==='function') window.kolSetSub(st.s,st.p);
+      else if(st.v==='strategy' && st.s && typeof window.stgSetSub==='function') window.stgSetSub(st.s);
+      else if(st.v==='event' && st.s && typeof window.evtSetSub==='function') window.evtSetSub(st.s);
+      else if(st.v==='calendar' && st.p) calGoMonth(st.p);
+      else if(st.v==='branding' && st.s && typeof window.brdSetSub==='function') window.brdSetSub(st.s,st.p);
+    }catch(e){}
+  }
+  function restore(){
+    if(restored) return; restored=true;
+    var st=parse(), fresh=!st;
+    if(!st){   // ไม่มี # (เปิดเว็บใหม่) → หน้าแรกของคนนั้น ถ้าไม่มีก็ CIL Team
+      var hm=null; try{ var th=window.npdHome&&window.npdHome.target(); if(th){ var q0=new URLSearchParams(th); hm={v:q0.get('v')||'', s:q0.get('s')||'', p:q0.get('p')||'', c:''}; } }catch(e){}
+      if(hm && hm.v && document.querySelector('#nav .tab[data-view="'+hm.v+'"]')) st=hm;
+    }
+    if(fresh){ try{ if(window.npdHome) window.npdHome.later(st?st.v:'office'); }catch(e){} }
+    if(!st){ var o=document.querySelector('#nav .tab[data-view="office"]'), cur=document.querySelector('#nav .tab.active'); if(o && cur && cur.getAttribute('data-view')==='calendar' && !(location.hash&&location.hash.length>1)) o.click(); clearEarly(); return; }
+    var t=document.querySelector('#nav .tab[data-view="'+st.v+'"]');
+    if(!t){ clearEarly(); return; }
+    if(!t.classList.contains('active')) t.click();
+    applySub(st); clearEarly(); if(st.v==='branding' && st.c && typeof window.brdOpenLinked==='function') window.brdOpenLinked(st.c); else if(st.v==='sales'){ if(st.c && typeof window.csOpenLinked==='function') window.csOpenLinked(st.c); } else if(st.v==='kol') openKolLinked(st.c); else openLinkedCard(st.c);                       // สลับหน้าจริง + เมนูย่อยทันที แล้วค่อยถอดตัวช่วยภาพแรก
+    openLinkedWin(st.m); restoreScroll(st);   // rv2-1109
+    setTimeout(function(){ var c=current(); if(c && (c.s!==st.s || c.p!==st.p)) applySub(st); save(); },400);   // ถ้าเมนูย่อยยังไม่ตรง (ข้อมูลเพิ่งมา) ลองอีกครั้ง
+  }
+  // เปลี่ยนหน้า/เมนูย่อยเมื่อไหร่ → อัปเดต URL (รอให้เมนูทำงานเสร็จก่อนค่อยอ่านสถานะ)
+  document.addEventListener('click',function(){ setTimeout(save,250); },true);
+  window.addEventListener('pagehide',function(){ saveScroll(); save(); });
+  window.addEventListener('beforeunload',function(){ saveScroll(); save(); });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){ saveScroll(); save(); } });
+  window.restoreViewNow=restore; window.rvSave=save; window.rvWins={cur:winCur,open:openLinkedWin,openKol:openKolLinked,track:winTrack,list:WINS,scrollKey:SKEY,arm:function(){ armed=true; },calGo:calGoMonth,calTok:calMonthTok,pend:pend};
+  window.rvCurrentHash=function(){ var s=current(); if(!s) return ''; var q=new URLSearchParams(); q.set('v',s.v); if(s.s) q.set('s',s.s); if(s.p) q.set('p',s.p); return q.toString(); };   // หน้าปัจจุบัน (ไม่รวมการ์ดที่เปิด) — ปุ่ม 🏠 ใช้เทียบ/บันทึก
+  window.rvOpenHash=function(h){ try{ var q=new URLSearchParams(String(h||'').replace(/^#/,'')), st={v:q.get('v')||'',s:q.get('s')||'',p:q.get('p')||'',c:q.get('c')||''}; var t=document.querySelector('#nav .tab[data-view="'+st.v+'"]'); if(!t) return; if(!t.classList.contains('active')) t.click(); applySub(st); setTimeout(function(){ applySub(st); },400); if(st.v==='branding' && st.c && typeof window.brdOpenLinked==='function') window.brdOpenLinked(st.c); else if(st.v==='sales'){ if(st.c && typeof window.csOpenLinked==='function') window.csOpenLinked(st.c); } else if(st.v==='kol') openKolLinked(st.c); else openLinkedCard(st.c); }catch(e){} };
+  // โหลดหน้าแล้วคืนหน้าเดิมทันที (รันก่อนโค้ด “หน้าแรก = CIL Team” ซึ่งจะข้ามเมื่อมี # อยู่)
+  function init(){ try{ winTrack(); }catch(e){} restore(); if(!scrollPending) armed=true; setTimeout(save,900); }   // ไม่มี # (เข้าครั้งแรก) → จดหน้าแรกไว้ด้วย
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(init,0); }); else setTimeout(init,0);   // ไม่รอ load (ฟอนต์/รูปช้า) → สลับหน้าให้เร็วที่สุด
+})();
+</script>
+</body>
+</html>
