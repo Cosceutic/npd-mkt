@@ -116,6 +116,56 @@ details.dn summary{cursor:pointer;color:var(--soft);font-size:13.5px;padding:6px
 <div class="wrap" id="app"><div class="card"><div class="sk" style="width:40%"></div><div class="sk" style="height:26px;width:80%"></div><div class="sk"></div><div class="sk" style="width:70%"></div></div></div>
 <noscript><div class="wrap"><div class="card msg"><div class="em">🔒</div><h2>ต้องเปิด JavaScript</h2><p>หน้านี้ต้องใช้ JavaScript เพื่อแสดงสถานะงาน</p></div></div></noscript>
 <script>
+/* ลิงก์แชร์ “ธีมรายเดือน” ของ Branding Plan สำหรับคนนอก (#th=<id>) — ดูอย่างเดียว ไม่ต้องล็อกอิน · แสดงเฉพาะธีมนี้ ไม่มีเมนู/ลิงก์ไปหน้าอื่น
+   อ่านผ่านฟังก์ชันฐานข้อมูล branding_theme_get ตัวเดียว (ส่ง {p_id}) คืนแถวธีมที่เผยแพร่แล้วเพียงแถวเดียว — ไม่เปิดตาราง */
+(function(){
+  'use strict';
+  var mt=/(?:^|[#&])th=([A-Za-z0-9_.:\-]{1,90})(?:&|$)/.exec(String(location.hash||''));
+  if(!mt) return;
+  window.__TH_SHARE=true;
+  var CFG={url:'https://oamvkcjuhnaytthzngci.supabase.co',key:'sb_publishable_I3cAhyK8yroutnMQfPhaFg_uh8impiF'}, ID=mt[1];
+  var THL=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'], TH=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  var BR={godmami:{t:'Godmami',c:'#FFB7CF'},glimmer:{t:'Glimmer Sisters',c:'#BED1E8'}};
+  function esc(t){ return String(t==null?'':t).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function hex(s){ return /^#[0-9a-fA-F]{6}$/.test(String(s||'')); }
+  function okU(u){ return /^https?:\/\/[^\s]+$/i.test(String(u||'').trim()); }
+  function fd(s){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s||'')); return m?(+m[3])+' '+TH[+m[2]-1]+' '+(+m[1]+543):''; }
+  function mn(ym){ var m=/^(\d{4})-(\d{2})$/.exec(ym||''); return m?THL[+m[2]-1]+' '+(+m[1]):''; }
+  function label(t){ t=String(t||'').trim(); return (/^[0-9a-f]{10,}$/i.test(t)||/^(img|dsc|image|photo|screenshot)[-_ ]?\d{3,}/i.test(t))?'':t; }
+  function css(){ var s=document.createElement('style'); s.textContent=[
+    '.th-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 24px;margin-bottom:14px}',
+    '.th-chip{display:inline-block;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:700;color:#2B2A33}',
+    '.th-big{font-family:Anuphan,Sarabun,sans-serif;font-weight:700;font-size:26px;line-height:1.3;margin:8px 0 4px;word-break:break-word}',
+    '.th-card h4{font-family:Anuphan,Sarabun,sans-serif;font-size:14px;margin:20px 0 8px;color:#4A4753}',
+    '.th-card p{margin:0;white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.65}',
+    '.th-sw{display:inline-flex;align-items:center;gap:7px;margin:0 12px 8px 0;font-size:12.5px;color:#4A4753}.th-sw i{width:30px;height:30px;border-radius:9px;border:1px solid rgba(0,0,0,.12);display:block}.th-sw code{font-family:ui-monospace,Menlo,monospace}',
+    '.th-rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}.th-rg a{text-decoration:none;color:inherit}.th-ri{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block;background:#F6F2ED}.th-rg small{display:block;font-size:11.5px;color:var(--soft);margin-top:3px;text-align:center}',
+    '.th-days{display:flex;flex-wrap:wrap;gap:7px}.th-day{background:#FBF8F5;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:inherit;text-decoration:none}',
+    '.th-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.th-2{grid-template-columns:1fr}.th-big{font-size:22px}}',
+    '.th-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font-size:13.5px;margin-top:10px}.th-btn:hover{background:#FAF7F3}',
+    '.th-ft{color:var(--soft);font-size:12.5px;margin-top:20px}.th-msg{text-align:center;padding:40px 16px}.th-msg .em{font-size:38px}'].join(''); document.head.appendChild(s); }
+  function msg(em,h,p){ return '<div class="th-card th-msg"><div class="em">'+em+'</div><h2>'+h+'</h2><p style="color:var(--soft)">'+p+'</p></div>'; }
+  function view(r){ var d=r.data||{}, b=BR[r.brand], refs=(d.refs||[]).filter(function(x){ return x&&okU(x.u); }), im=refs.filter(function(x){ return x.k==='img'; }), lk=refs.filter(function(x){ return x.k!=='img'; }), days=d.days||[], cols=(d.colors||[]).filter(hex), h='';
+    h+='<div class="th-card">'+(b?'<span class="th-chip" style="background:'+b.c+'">'+esc(b.t)+'</span> ':'')+'<span style="color:var(--soft);font-size:13.5px">'+esc(mn(r.key))+'</span><div class="th-big">'+esc(d.name||'ธีมรายเดือน')+'</div>'+(d.tagline?'<div style="color:var(--soft);font-size:14px">'+esc(d.tagline)+'</div>':'');
+    if(cols.length) h+='<h4>🎨 โทนสี</h4><div>'+cols.map(function(c){ return '<span class="th-sw"><i style="background:'+c+'"></i><code>'+c.toUpperCase()+'</code></span>'; }).join('')+'</div>';
+    if(d.kv) h+='<h4>🖼️ Key Visual / โทนภาพ</h4><p>'+esc(d.kv)+'</p>';
+    if(refs.length){ h+='<h4>🖼️ Ref. Mood &amp; Tone</h4>';
+      if(im.length) h+='<div class="th-rg">'+im.map(function(x){ var lb=label(x.t); return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener noreferrer"><img class="th-ri" src="'+esc(x.u)+'" alt="'+esc(x.t||'Ref')+'" loading="lazy" referrerpolicy="no-referrer">'+(lb?'<small>'+esc(lb)+'</small>':'')+'</a>'; }).join('')+'</div>';
+      if(lk.length) h+='<div class="th-days" style="margin-top:9px">'+lk.map(function(x){ var hn=''; try{ hn=new URL(x.u).hostname.replace(/^www\./,''); }catch(e){ hn=x.u; } return '<a class="th-day" href="'+esc(x.u)+'" target="_blank" rel="noopener noreferrer">🔗 '+esc(x.t||hn)+'</a>'; }).join('')+'</div>'; }
+    if(days.length) h+='<h4>📅 วันแคมเปญสำคัญ</h4><div class="th-days">'+days.map(function(x){ return '<span class="th-day">'+esc(fd(x.d))+' · '+esc(x.t)+'</span>'; }).join('')+'</div>';
+    if(d.tags) h+='<h4>#️⃣ แฮชแท็ก</h4><p>'+esc(d.tags)+'</p><button type="button" class="th-btn" id="th-copy">📋 คัดลอกแฮชแท็ก</button>';
+    if(d.dos||d.donts) h+='<div class="th-2">'+(d.dos?'<div><h4>✅ ควรทำ</h4><p>'+esc(d.dos)+'</p></div>':'<div></div>')+(d.donts?'<div><h4>⛔ ห้ามทำ</h4><p>'+esc(d.donts)+'</p></div>':'<div></div>')+'</div>';
+    h+=(r.published_at?'<div class="th-ft">อัปเดตล่าสุด '+esc(fd(String(r.published_at).slice(0,10)))+' โดยทีม Branding</div>':'')+'</div>'; return h; }
+  function show(h){ var a=document.getElementById('app'); if(a) a.innerHTML=h; }
+  function copy(t,btn){ function ok(){ if(btn){ var o=btn.textContent; btn.textContent='✓ คัดลอกแล้ว'; setTimeout(function(){ btn.textContent=o; },1600); } } try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){}); return; } var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); ok(); }catch(e){} }
+  css(); document.title='ธีมรายเดือน';
+  fetch(CFG.url+'/rest/v1/rpc/branding_theme_get',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key},cache:'no-store',referrerPolicy:'no-referrer',body:JSON.stringify({p_id:ID})}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(function(j){
+    var r=j&&typeof j==='object'&&!Array.isArray(j)?j:null; if(!r||!r.data){ show(msg('🔍','ไม่พบธีมนี้','ลิงก์อาจถูกยกเลิกหรือยังไม่ได้เผยแพร่ ลองขอลิงก์ใหม่จากทีม Branding')); return; }
+    document.title=(r.data.name||'ธีมรายเดือน'); show(view(r)); var c=document.getElementById('th-copy'); if(c) c.addEventListener('click',function(){ copy(String(r.data.tags||''),c); });
+  }).catch(function(e){ show(msg('⚠️','โหลดข้อมูลไม่สำเร็จ','ลองรีเฟรชหน้านี้อีกครั้ง ('+esc(e&&e.message||'net')+')')); });
+})();
+</script>
+<script>
 /* 🎬 KOL & Affiliate — Task Brief สำหรับครีเอเตอร์ (คนนอก · ไม่ต้องล็อกอิน) — เปิดด้วย share.html#kb=<token>
    ดูอย่างเดียว · อ่านผ่านฟังก์ชันฐานข้อมูล kol_public_get ตัวเดียว (ส่ง {p_token}) · โหลดครั้งเดียว (ไม่ poll) + ปุ่มรีเฟรช
    ข้อมูลทุกช่องถือเป็นข้อความที่ไม่น่าเชื่อถือ: escape ทั้งหมด · เฉพาะ URL http(s) เป็นลิงก์ · ที่เหลือแสดงเป็นข้อความเฉยๆ
@@ -334,6 +384,7 @@ details.dn summary{cursor:pointer;color:var(--soft);font-size:13.5px;padding:6px
 /* 🔗 สรุปเคสร้องเรียน (Customer Service) สำหรับคนนอก — เปิดด้วย share.html#cs=<token> · ดูอย่างเดียว · อ่านผ่าน cs_share_get ตัวเดียว */
 (function(){
   'use strict';
+  if(window.__TH_SHARE) return;   /* ลิงก์ธีมรายเดือน (#th=…) ใช้สคริปต์ด้านบนแทน */
   if(window.__KB_SHARE) return;   /* ลิงก์ Task Brief ของ KOL (#kb=…) ใช้สคริปต์ด้านบนแทน */
   var mt=/(?:^|[#&])cs=([0-9a-f]{40,80})(?:&|$)/i.exec(String(location.hash||''));
   if(!mt) return;
@@ -440,6 +491,7 @@ details.dn summary{cursor:pointer;color:var(--soft);font-size:13.5px;padding:6px
 (function(){
   'use strict';
   if(window.__CS_SHARE) return;   /* ลิงก์สรุปเคส Customer Service (#cs=…) ใช้สคริปต์ด้านบนแทน */
+  if(window.__TH_SHARE) return;   /* ลิงก์ธีมรายเดือน (#th=…) ใช้สคริปต์ด้านบนแทน */
   if(window.__KB_SHARE) return;   /* ลิงก์ Task Brief ของ KOL (#kb=…) ใช้สคริปต์ด้านบนแทน */
   var CFG={url:'https://oamvkcjuhnaytthzngci.supabase.co',key:'sb_publishable_I3cAhyK8yroutnMQfPhaFg_uh8impiF'};
   /* ขั้นตอน/ประเภท/แบรนด์ — ให้ตรงกับบอร์ด Branding (ประเภทและความสำคัญที่ทีมแก้เอง ดึงจากฐานข้อมูลมาทับให้) */
